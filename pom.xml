@@ -134,7 +134,7 @@
     <distributionManagement>
         <repository>
             <id>dummy</id>
-            <url>file:./dummy</url>
+            <url>file:./dist</url>
         </repository>
     </distributionManagement>
 
@@ -153,7 +153,7 @@
                 <executions>
                     <execution>
                         <id>copy-jar</id>
-                        <phase>deploy</phase>
+                        <phase>install</phase>
                         <goals>
                             <goal>run</goal>
                         </goals>
