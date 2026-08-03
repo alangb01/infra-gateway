@@ -1,0 +1,73 @@
+spring:
+  config:
+    import: "configserver:http://infra-config:8888"
+##
+#  cloud:
+#    gateway:
+#      server:
+#        webflux:
+#          globalcors:
+#            add-to-simple-url-handler-mapping: true
+#            cors-configurations:
+#              '[/**]':
+#                allowedOrigins:
+#                  - "http://localhost:8080"
+#                allowedMethods:
+#                  - GET
+#                  - POST
+#                  - PUT
+#                  - DELETE
+#                  - PATCH
+#                  - OPTIONS
+#                allowedHeaders: "*"
+#                exposedHeaders: "*"
+#                allowCredentials: true
+#          default-filters:
+#            - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+##
+##logging:
+##  level:
+##    org.springdoc: DEBUG
+##    org.springframework.cloud.gateway: DEBUG
+##
+#springdoc:
+#  api-docs:
+#    enabled: true
+#  webflux:
+#    enabled: true
+#  swagger-ui:
+#    enabled: true
+#    disable-swagger-default-url: true
+#    urls:
+#      - name: auth-service
+#        url: /v3/api-docs/auth-service
+#
+#      - name: account-service
+#        url: /v3/api-docs/account-service
+#
+#      - name: card-service
+#        url: /v3/api-docs/card-service
+#
+#      - name: credit-service
+#        url: /v3/api-docs/credit-service
+#
+#      - name: customer-service
+#        url: /v3/api-docs/customer-service
+#
+#      - name: movement-service
+#        url: /v3/api-docs/movement-service
+#
+#      - name: transaction-service
+#        url: /v3/api-docs/transaction-service
+#
+#      - name: audit-service
+#        url: /v3/api-docs/audit-service
+#
+#      - name: notification-service
+#        url: /v3/api-docs/notification-service
+#
+#      - name: report-service
+#        url: /v3/api-docs/report-service
+#
+#      - name: yanki-service
+#        url: /v3/api-docs/yanki-service
