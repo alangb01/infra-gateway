@@ -11,6 +11,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.ReactiveSecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.stereotype.Component;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
 import org.springframework.web.server.WebFilterChain;
@@ -24,6 +25,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter implements WebFilter {
 
+    private final AntPathMatcher matcher = new AntPathMatcher();
+    private final SecurityPermitPathsProperties securityPermitPathsProperties;
     private final JwtService jwtService;
 
     @Override
@@ -99,14 +102,14 @@ public class JwtAuthenticationFilter implements WebFilter {
     }
 
     private boolean isPublicPath(String path) {
-        return path.startsWith("/api/auth/login")
-                || path.startsWith("/api/auth/register")
-                || path.startsWith("/api/auth/refresh")
-                || path.startsWith("/actuator")
-                || path.startsWith("/v3/api-docs")
-                || path.startsWith("/swagger-ui")
-                || path.startsWith("/swagger-ui.html")
-                || path.startsWith("/webjars/swagger-ui");
+
+        for (String pattern : securityPermitPathsProperties.getPermitPaths()) {
+            if (matcher.match(pattern, path)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private Mono<Void> unauthorized(ServerWebExchange exchange) {
